@@ -1,0 +1,17 @@
+body {
+    font-family: Arial;
+    margin: 20px;
+}
+
+table {
+    border-collapse: collapse;
+}
+
+/* Iestata atstarpes tabulas šūnām */
+td, th {
+    padding: 8px;
+}
+
+
+background-color: rgba(var(--bs-{{ card_color }}-rgb), 0.2); /* Bootstrap krāsas ar caurspīdīgu fonu rgba = red, green, blue, alpha (caurspīdīgums) 0.2 nozīmē 20% redzamība */
+

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+    <meta charset="UTF-8">
+    <title>Mājdzīvnieku barošanas grafiks</title>
+
+    <!-- Bootstrap CSS stils -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap JavaScript (modal logiem un pogām) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+
+<body class="bg-light">
+
+
+<nav class="navbar navbar-dark bg-primary mb-3">
+    <div class="container-fluid">
+        <div class="d-flex w-100 align-items-center justify-content-between">
+
+            <span class="navbar-brand mb-0">
+                🐾 Mājdzīvnieku barošanas kalendārs
+            </span>
+
+            <!-- Parāda šodienas datumu un dienu -->
+            {% if today_date and today_day %}
+            <span class="text-white bold">
+                Šodien ir: {{ today_date }} ({{ today_day }})
+            </span>
+            {% endif %}
+
+            <!-- Poga jauna dzīvnieka pievienošanai, tā pazūd no pievienošanas loga -->
+            {% if request.endpoint != 'add_pet' %}
+                <a href="{{ url_for('add_pet') }}" class="btn btn-light btn-sm">
+                    Pievienot
+                </a>
+            {% endif %}
+
+
+        </div>
+    </div>
+</nav>
+
+<!-- Konteiners, kur ielādēs citu lapu saturu -->
+<div class="container-fluid">
+    {% block content %}{% endblock %}
+</div>
+
+</body>
+</html>

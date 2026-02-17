@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- Pop up logs, dzīvnieku pievienošanai -->
+<div class="card mx-auto mt-4 p-3" style="max-width:500px;">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5>Pievienot dzīvnieku</h5>
+        <a href="/" class="btn btn-secondary btn-sm">Iziet</a>
+    </div>
+
+    <form method="post">
+
+        <label>Dzīvnieka vārds:</label>
+        <input type="text" name="name" class="form-control mb-2" required>
+
+        <label>Ēdiens:</label>
+        <input type="text" name="food" class="form-control mb-2" required>
+
+        <label>Cik reizes dienā barot:</label>
+        <input type="number" name="times" class="form-control mb-2" min="1" required>
+
+        <label class="mt-2">Izvēlies dienas:</label><br>
+        {% for day in days %}
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="checkbox" name="days" value="{{ day }}" unchecked>
+                <label class="form-check-label">{{ day }}</label>
+            </div>
+        {% endfor %}
+
+        <label class="mt-3">Kalendārā redzama krāsa:</label>
+        <select name="theme" class="form-select mb-2">
+            <option value="primary">Zils</option>
+            <option value="secondary">Pelēks</option>
+            <option value="info">Gaiši zils</option>
+            <option value="warning">Dzeltens</option>
+            <option value="dark">Tumši pelēks</option>
+            <option value="light">Gaiši pelēks</option>
+        </select>
+
+
+        <button class="btn btn-primary w-100 mt-2">
+            Pievienot
+        </button>
+
+    </form>
+</div>
+
+{% endblock %}

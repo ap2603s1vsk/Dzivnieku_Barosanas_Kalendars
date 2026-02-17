@@ -1,0 +1,126 @@
+{% extends "base.html" %} <!-- Paņem dizainu no base.html -->
+{% block content %}
+
+<!-- INFO PAR KONKRĒTO DIENU, LAPAS AUGŠPUSĒ -->
+<div class="row mb-3">
+    {% for s in summary %} <!-- Iziet cauri katram dzīvniekam -->
+        {% if s[0] %}
+        <div class="col-md-3">
+
+            <!-- Kartīte ar atbilstoši izvēlēto krāsu -->
+            <div class="card text-center mb-2"
+                 style="border: 2px solid var(--bs-{{ s[3]|default('primary') }});
+                        background-color: rgba(var(--bs-{{ s[3]|default('primary') }}-rgb), 0.2);">
+
+                <div class="card-body py-2">
+                    <strong>{{ s[0] }}</strong><br>
+                    Šodien: {{ s[1] }} / {{ s[2] }} pabarots <!-- Pabarotās reizes -->
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    {% endfor %}
+</div>
+
+
+<!-- KALENDĀRS -->
+<div class="row g-2">
+
+    {% for day in days %} <!-- Katras nedēļas dienas kolonna -->
+    <div class="col border
+        {% if day == today_day %}
+            border-danger bg-warning bg-opacity-25  <!-- Iezīmē šodienu -->
+        {% else %}
+            bg-white
+        {% endif %}
+    ">
+
+        <!-- Dienas nosaukums -->
+        <div class="text-center fw-bold border-bottom py-1">
+            {{ day }}
+            {% if day == today_day %}(Šodien){% endif %}
+        </div>
+
+        <!-- Izvada katru barošanas ierakstu -->
+        {% for row in data %}
+            {% if row[5] == day %}
+            {% set card_color = row[3] %}
+
+            <!-- Barošanas logs -->
+            <div class="card m-1 position-relative"
+                 style="
+                     border: 2px solid var(--bs-{{ card_color }});
+                     background-color: rgba(var(--bs-{{ card_color }}-rgb), 0.2);
+                     {% if row[7] == 1 %}opacity:0.5;{% endif %}">
+
+                <!-- Dzēšanas poga, krustiņš -->
+                <a href="/delete/{{ row[4] }}"
+                   class="position-absolute top-0 start-0 p-2 fw-bold text-{{ card_color }}"
+                   style="font-size:1.5rem; text-decoration:none;">⊗</a>
+
+                <!-- Kartītes saturs -->
+                <div class="card-body p-2 text-center">
+                    <strong>{{ row[1] }}</strong><br>
+                    {{ row[6] }}. reize<br>
+
+                    <!-- Ja pabarots -->
+                    {% if row[7] == 1 %}
+                        <div class="text-success small mt-1">✓PABAROTS</div>
+                    {% else %}
+                        <!-- Ja nav pabarots -->
+                        <button class="btn btn-warning btn-sm mt-1"
+                                data-bs-toggle="modal"
+                                data-bs-target="#feedModal{{ row[4] }}">
+                            Pabarot
+                        </button>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!--  LOGS, KAS PARĀDĀS VIRS GALVENĀS LAPAS  -->
+            <div class="modal fade" id="feedModal{{ row[4] }}">
+                <div class="modal-dialog modal-sm">
+                    <div class="modal-content">
+
+                        <div class="modal-header" style="background-color: var(--bs-{{ card_color }}); color:white;">
+                            <h6 class="modal-title">{{ row[1] }} barošana</h6>
+                            <button class="btn-close" data-bs-dismiss="modal"></button>
+                        </div>
+
+                        <div class="modal-body text-center">
+                            <p><strong>Dzīvnieks:</strong> {{ row[1] }}</p>
+                            <p><strong>Ar ko baros:</strong> {{ row[2] }}</p>
+                            <p><strong>Barošanas reize dienā:</strong> {{ row[6] }}.</p>
+                        </div>
+
+                        <!-- Apstiprināšanas poga -->
+                        <div class="modal-footer">
+                            <a href="/feed/{{ row[4] }}" class="btn btn-success w-100">PABAROTS</a>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            {% endif %}
+        {% endfor %}
+    </div>
+    {% endfor %}
+</div>
+
+
+<!-- KĀJENE -->
+<footer class="mt-4 py-3 bg-light border-top text-center">
+    <div class="mb-2">
+        🐾 🐶 🐱
+    </div>
+
+    <!-- Poga kalendāra resetam -->
+    <form method="post" action="{{ url_for('reset_calendar') }}">
+        <button class="btn btn-danger btn-sm">
+            Notīrīt kalendāru (Dati tiks dzēsti)
+        </button>
+    </form>
+</footer>
+
+{% endblock %}
